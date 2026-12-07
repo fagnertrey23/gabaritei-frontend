@@ -14,17 +14,18 @@
 }
 
 .header-sistema {
-  background-color: var(--primary, #3b82f6);
-  border-bottom: 1px solid var(--border);
+  background-color: #6366f1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   padding: 0 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  height: 60px;
+  height: 64px;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .header-sistema h1 {
@@ -49,40 +50,44 @@
 }
 
 .logo-raio {
-  width: 24px;
-  height: 24px;
-  color: #a855f7;
+  width: 30px;
+  height: 30px;
+  color: #f5f3ff;
   display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .main-nav {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   align-items: center;
-  background-color: var(--muted);
-  padding: 3px;
-  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 4px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .main-nav a {
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.85rem;
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  transition: all 0.15s;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
   white-space: nowrap;
 }
 
 .main-nav a:hover {
-  color: var(--foreground);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .main-nav a.active {
-  background-color: var(--card);
-  color: var(--foreground);
-  box-shadow: var(--shadow-sm);
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .header-actions {
@@ -96,41 +101,20 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted-foreground);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 500;
   font-size: 0.8rem;
-  transition: all 0.15s;
+  transition: all 0.2s;
 }
 
 .btn-tema:hover {
-  background-color: var(--muted);
-  color: var(--foreground);
-}
-
-.btn-logout {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background-color: transparent;
-  color: var(--muted-foreground);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 0.85rem;
-  transition: all 0.15s;
-}
-
-.btn-logout:hover {
-  background-color: var(--error-bg);
-  border-color: var(--error);
-  color: var(--error);
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
 }
 
 .btn-perfil-header {
@@ -138,20 +122,20 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted-foreground);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 500;
   font-size: 1rem;
-  transition: all 0.15s;
+  transition: all 0.2s;
 }
 
 .btn-perfil-header:hover {
-  background-color: var(--muted);
-  color: var(--foreground);
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
 }
 
 .perfil-header-foto {
@@ -159,8 +143,8 @@
   height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--border);
-  background-color: var(--background);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.15);
   display: block;
 }
 
@@ -1238,6 +1222,9 @@
   .btn-logout {
     font-size: 0.75rem;
     padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
   }
 
   .layout-principal {
