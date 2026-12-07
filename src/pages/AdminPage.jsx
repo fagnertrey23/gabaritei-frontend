@@ -5,7 +5,7 @@ import { API_URL, API_ENDPOINTS } from '../config/api';
 import './AdminPage.css';
 
 // Componente para a aba de Gerenciamento de Usuários
-const UserManagement = ({ token }) => {
+const UserManagement = ({ token, usuarioLogado }) => {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -30,6 +30,16 @@ const UserManagement = ({ token }) => {
     }, [token]);
 
     const handleDeleteUser = async (userId) => {
+        const user = users.find(u => u.id === userId);
+        // Não permite excluir o próprio usuário logado nem o admin principal (admin@admin.com)
+        if (usuarioLogado && userId === usuarioLogado.id) {
+            toast.error('Você não pode excluir o próprio usuário.');
+            return;
+        }
+        if (user && user.email === 'admin@admin.com') {
+            toast.error('O administrador principal não pode ser excluído.');
+            return;
+        }
         if (!window.confirm('Tem certeza que deseja deletar este usuário?')) return;
         try {
             const response = await fetch(`${API_ENDPOINTS.usuarios.delete(userId)}`, {
@@ -1066,7 +1076,7 @@ const CommentManagement = ({ token }) => {
 
 // Componente principal da página de Admin
 const AdminPage = () => {
-    const { token } = useContext(AuthContext);
+    const { token, user } = useContext(AuthContext);
     const [activeTab, setActiveTab] = useState('users'); // Aba inicial
 
     return (
@@ -1096,7 +1106,7 @@ const AdminPage = () => {
             </div>
 
             <div className="tab-content">
-                {activeTab === 'users' && <UserManagement token={token} />}
+                {activeTab === 'users' && <UserManagement token={token} usuarioLogado={user} />}
                 {activeTab === 'questions' && <QuestionManagement token={token} />}
                 {activeTab === 'comments' && <CommentManagement token={token} />}
             </div>

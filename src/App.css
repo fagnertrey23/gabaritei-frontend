@@ -129,6 +129,27 @@
   color: var(--error);
 }
 
+.btn-perfil-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.15s;
+}
+
+.btn-perfil-header:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
 /* =========================================
    2. LAYOUT PRINCIPAL (Sidebar + Main)
 ========================================= */

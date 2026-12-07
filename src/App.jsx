@@ -17,6 +17,7 @@ import SimuladoExecucaoPage from './pages/SimuladoExecucaoPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import AdminPage from './pages/AdminPage';
+import PerfilPage from './pages/PerfilPage';
 import StreakBar from './components/StreakBar';
 import './App.css';
 
@@ -51,6 +52,11 @@ function App() {
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
             {token && (
+              <Link to="/perfil" className="btn-perfil-header" title="Meu Perfil">
+                👤
+              </Link>
+            )}
+            {token && (
               <button onClick={logout} className="btn-logout">Sair</button>
             )}
           </div>
@@ -71,6 +77,7 @@ function App() {
             <Route path="simulados" element={<SimuladosPage />} />
             <Route path="simulados/:id" element={<SimuladoExecucaoPage />} />
             <Route path="admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
+          <Route path="perfil" element={<PerfilPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
