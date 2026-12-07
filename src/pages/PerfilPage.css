@@ -278,16 +278,15 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.7rem 1.25rem;
   background-color: var(--primary, #3b82f6);
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  width: 100%;
-  max-width: 260px;
+  align-self: flex-end;
   transition: all 0.2s;
   box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
 }
@@ -304,8 +303,7 @@
 
 @media (min-width: 560px) {
   .perfil-btn-editar-principal {
-    width: auto;
-    max-width: none;
+    align-self: flex-end;
   }
 }
 

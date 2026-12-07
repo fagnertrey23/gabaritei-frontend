@@ -392,7 +392,7 @@ const PerfilPage = () => {
             </div>
           </section>
 
-          {!mostrarSenha && (
+          {editando && !mostrarSenha && (
             <button
               onClick={() => setMostrarSenha(true)}
               className="perfil-btn-alterar-senha-toggle"
