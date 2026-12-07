@@ -14,8 +14,8 @@
 }
 
 .header-sistema {
-  background-color: #6366f1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: #faf5ff;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
   padding: 0 1.5rem;
   display: flex;
   justify-content: space-between;
@@ -25,7 +25,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .header-sistema h1 {
@@ -33,12 +33,12 @@
   font-weight: 700;
   white-space: nowrap;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #5b21b6;
   margin: 0;
 }
 
 .header-sistema h1 a {
-  color: #ffffff;
+  color: #5b21b6;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -52,24 +52,23 @@
 .logo-raio {
   width: 30px;
   height: 30px;
-  color: #f5f3ff;
+  color: #a855f7;
   display: block;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 4px rgba(168, 85, 247, 0.4));
 }
 
 .main-nav {
   display: flex;
   gap: 4px;
   align-items: center;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(168, 85, 247, 0.15);
   padding: 4px;
   border-radius: 10px;
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
 }
 
 .main-nav a {
-  color: rgba(255, 255, 255, 0.9);
+  color: #5b21b6;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.875rem;
@@ -80,14 +79,14 @@
 }
 
 .main-nav a:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.2);
+  color: #7e22ce;
+  background-color: rgba(168, 85, 247, 0.25);
 }
 
 .main-nav a.active {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: #a855f7;
   color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 4px rgba(168, 85, 247, 0.3);
 }
 
 .header-actions {
@@ -101,9 +100,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: #5b21b6;
   padding: 6px 12px;
   border-radius: 10px;
   cursor: pointer;
@@ -113,8 +112,8 @@
 }
 
 .btn-tema:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background-color: rgba(168, 85, 247, 0.25);
+  color: #7e22ce;
 }
 
 .btn-perfil-header {
@@ -122,9 +121,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: #5b21b6;
   padding: 6px 12px;
   border-radius: 10px;
   cursor: pointer;
@@ -134,8 +133,8 @@
 }
 
 .btn-perfil-header:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background-color: rgba(168, 85, 247, 0.25);
+  color: #7e22ce;
 }
 
 .perfil-header-foto {
@@ -143,8 +142,8 @@
   height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(168, 85, 247, 0.3);
+  background-color: #ffffff;
   display: block;
 }
 
@@ -1222,9 +1221,9 @@
   .btn-logout {
     font-size: 0.75rem;
     padding: 4px 10px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    color: #5b21b6;
   }
 
   .layout-principal {
