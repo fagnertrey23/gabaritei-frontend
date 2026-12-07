@@ -371,6 +371,30 @@
   background-color: #e2e8f0;
 }
 
+/* Botoes de ajuste de foto */
+.perfil-botoes-foto {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.perfil-btn-salvar-foto {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary, #3b82f6);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s;
+}
+
+.perfil-btn-salvar-foto:hover {
+  background-color: #2563eb;
+}
+
 /* =========================================
    ESTATÍSTICAS
    ========================================= */

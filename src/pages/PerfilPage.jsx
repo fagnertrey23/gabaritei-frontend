@@ -19,6 +19,7 @@ const PerfilPage = () => {
   const [editando, setEditando] = useState(false);
   const [nomeExibicao, setNomeExibicao] = useState('');
   const [fotoUrl, setFotoUrl] = useState('');
+  const [fotoPosSalva, setFotoPosSalva] = useState({ x: 50, y: 50 });
   const [senhaAtual, setSenhaAtual] = useState('');
   const [novaSenha, setNovaSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
@@ -83,6 +84,20 @@ const PerfilPage = () => {
   useEffect(() => {
     const fotoSalva = localStorage.getItem(fotoStorageKey);
     if (fotoSalva) setFotoUrl(fotoSalva);
+
+    const posSalva = localStorage.getItem(`gab_foto_pos_${emailFinal}`);
+    if (posSalva) {
+      try {
+        setFotoPos(JSON.parse(posSalva));
+        setFotoPosSalva(JSON.parse(posSalva));
+      } catch {
+        setFotoPos({ x: 50, y: 50 });
+        setFotoPosSalva({ x: 50, y: 50 });
+      }
+    } else {
+      setFotoPos({ x: 50, y: 50 });
+      setFotoPosSalva({ x: 50, y: 50 });
+    }
   }, [emailFinal, fotoStorageKey]);
 
   const salvarNome = async () => {
@@ -118,6 +133,8 @@ const PerfilPage = () => {
   const cancelarEdicao = () => {
     // Restaura o nome do banco
     setNomeExibicao(dadosUsuario ? dadosUsuario.nome || '' : '');
+    // Restaura a posicao da foto salva
+    setFotoPos({ ...fotoPosSalva });
     setEditando(false);
   };
 
@@ -138,6 +155,7 @@ const PerfilPage = () => {
       localStorage.setItem(fotoStorageKey, url);
       setFotoUrl(url);
       setFotoPos({ x: 50, y: 50 });
+      setFotoPosSalva({ x: 50, y: 50 });
       toast.success('Foto atualizada com sucesso!');
     };
     reader.readAsDataURL(arquivo);
@@ -147,7 +165,14 @@ const PerfilPage = () => {
     localStorage.removeItem(fotoStorageKey);
     setFotoUrl('');
     setFotoPos({ x: 50, y: 50 });
+    setFotoPosSalva({ x: 50, y: 50 });
     toast.success('Foto removida.');
+  };
+
+  const salvarPosicaoFoto = () => {
+    setFotoPosSalva({ ...fotoPos });
+    localStorage.setItem(`gab_foto_pos_${emailFinal}`, JSON.stringify(fotoPos));
+    toast.success('Posição da foto salva!');
   };
 
   const alterarSenha = async (e) => {
@@ -326,26 +351,43 @@ const PerfilPage = () => {
 
               <div className="perfil-dados-info">
                 {editando ? (
-                  <div className="perfil-campo-editavel">
-                    <label>Nome de exibição</label>
-                    <input
-                      type="text"
-                      value={nomeExibicao}
-                      onChange={(e) => setNomeExibicao(e.target.value)}
-                      className="perfil-input"
-                      maxLength="50"
-                      placeholder={extrairNome(emailFinal)}
-                      autoFocus
-                    />
-                    <div className="perfil-botoes-nome">
-                      <button type="button" onClick={cancelarEdicao} className="perfil-btn-cancelar-edicao">
-                        Cancelar
-                      </button>
-                      <button onClick={salvarNome} className="perfil-btn-salvar">
-                        Salvar nome
-                      </button>
+                  <>
+                    {/* Foto + ajuste de posição */}
+                    {fotoUrl && (
+                      <div className="perfil-campo-editavel">
+                        <label>Ajuste da foto de perfil</label>
+                        <p className="perfil-foto-ajuda">
+                          Arraste a foto dentro do círculo para posicionar como desejar
+                        </p>
+                        <div className="perfil-botoes-foto">
+                          <button type="button" onClick={salvarPosicaoFoto} className="perfil-btn-salvar-foto">
+                            💾 Salvar foto
+                          </button>
+                          <button type="button" onClick={cancelarEdicao} className="perfil-btn-cancelar-edicao">
+                            Cancelar
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                    {/* Nome de exibição */}
+                    <div className="perfil-campo-editavel">
+                      <label>Nome de exibição</label>
+                      <input
+                        type="text"
+                        value={nomeExibicao}
+                        onChange={(e) => setNomeExibicao(e.target.value)}
+                        className="perfil-input"
+                        maxLength="50"
+                        placeholder={extrairNome(emailFinal)}
+                        autoFocus
+                      />
+                      <div className="perfil-botoes-nome">
+                        <button onClick={salvarNome} className="perfil-btn-salvar">
+                          Salvar nome
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </>
                 ) : (
                   <div className="perfil-dados-estatico">
                     <h2 className="perfil-nome">{nomeFinal}</h2>
