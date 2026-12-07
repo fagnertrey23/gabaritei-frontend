@@ -16,9 +16,19 @@ const UserManagement = ({ token, usuarioLogado }) => {
     const fetchUsers = async () => {
         setLoading(true);
         try {
-            const response = await fetch(API_ENDPOINTS.usuarios.detalhes, {
+            // Tenta primeiro o endpoint detalhado (com nome, foto, ultimo_acesso, online)
+            let response = await fetch(API_ENDPOINTS.usuarios.detalhes, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
+
+            // Fallback: se o backend de producao ainda nao tem o endpoint/coluna,
+            // usa o endpoint antigo que so tem id, email, role, data_criacao
+            if (!response.ok) {
+                response = await fetch(API_ENDPOINTS.usuarios.list, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+            }
+
             if (!response.ok) throw new Error('Falha ao buscar usuários.');
             const data = await response.json();
             setUsers(data);
