@@ -65,15 +65,17 @@ function App() {
               Gabaritei
             </Link>
           </h1>
-          <nav className="main-nav">
-            <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Questões</Link>
-            <Link to="/cadernos" className={location.pathname.startsWith('/cadernos') ? 'active' : ''}>Cadernos</Link>
-            <Link to="/simulados" className={location.pathname.startsWith('/simulados') ? 'active' : ''}>Simulados</Link>
-            <Link to="/estatisticas" className={location.pathname === '/estatisticas' ? 'active' : ''}>Estatísticas</Link>
-            {user && user.role === 'admin' && (
-              <Link to="/admin" className={location.pathname === '/admin' ? 'active' : ''}>Admin</Link>
-            )}
-          </nav>
+          <div className="header-central">
+            <nav className="main-nav">
+              <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Questões</Link>
+              <Link to="/cadernos" className={location.pathname.startsWith('/cadernos') ? 'active' : ''}>Cadernos</Link>
+              <Link to="/simulados" className={location.pathname.startsWith('/simulados') ? 'active' : ''}>Simulados</Link>
+              <Link to="/estatisticas" className={location.pathname === '/estatisticas' ? 'active' : ''}>Estatísticas</Link>
+              {user && user.role === 'admin' && (
+                <Link to="/admin" className={location.pathname === '/admin' ? 'active' : ''}>Admin</Link>
+              )}
+            </nav>
+          </div>
           <div className="header-actions">
             {token && <StreakBar />}
             <button onClick={toggleTheme} className="btn-tema" title="Mudar tema">
