@@ -58,11 +58,7 @@ function App() {
                 aria-hidden="true"
               >
                 <path
-                  d="M12 2L15 8H9L12 2Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M12 22L9 16H15L12 22Z"
+                  d="M13 2l-6 12h4l-3 6 6-6h-4l3-6z"
                   fill="currentColor"
                 />
               </svg>

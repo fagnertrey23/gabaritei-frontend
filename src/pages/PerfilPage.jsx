@@ -115,6 +115,12 @@ const PerfilPage = () => {
     }
   };
 
+  const cancelarEdicao = () => {
+    // Restaura o nome do banco
+    setNomeExibicao(dadosUsuario ? dadosUsuario.nome || '' : '');
+    setEditando(false);
+  };
+
   const salvarFoto = (e) => {
     const arquivo = e.target.files[0];
     if (!arquivo) return;
@@ -183,7 +189,6 @@ const PerfilPage = () => {
   };
 
   const abrirFoto = (e) => {
-    // Se estava arrastando, não abre o modal
     if (arrastando) {
       setArrastando(false);
       e.stopPropagation();
@@ -217,7 +222,6 @@ const PerfilPage = () => {
     const onUp = () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseup', onUp);
-      // Pequeno delay para permitir o clique se não moveu muito
       setTimeout(() => setArrastando(false), 150);
     };
 
@@ -267,7 +271,7 @@ const PerfilPage = () => {
       <div className="perfil-container">
         <header className="perfil-header">
           <div className="perfil-header-content">
-            <Link to="/" className="btn-voltar">← Voltar</Link>
+            <Link to="/" className="btn-voltar btn-voltar-discreto">← Voltar</Link>
             <h1>Meu Perfil</h1>
           </div>
         </header>
@@ -331,9 +335,14 @@ const PerfilPage = () => {
                       placeholder={extrairNome(emailFinal)}
                       autoFocus
                     />
-                    <button onClick={salvarNome} className="perfil-btn-salvar">
-                      Salvar nome
-                    </button>
+                    <div className="perfil-botoes-nome">
+                      <button type="button" onClick={cancelarEdicao} className="perfil-btn-cancelar-edicao">
+                        Cancelar
+                      </button>
+                      <button onClick={salvarNome} className="perfil-btn-salvar">
+                        Salvar nome
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div className="perfil-dados-estatico">
@@ -375,6 +384,11 @@ const PerfilPage = () => {
                 <span className="perfil-stat-valor">0</span>
                 <span className="perfil-stat-label">Simulados feitos</span>
               </div>
+            </div>
+            <div className="perfil-sair-container">
+              <button onClick={logout} className="perfil-btn-sair">
+                Sair da conta
+              </button>
             </div>
           </section>
 
@@ -434,12 +448,6 @@ const PerfilPage = () => {
               </form>
             </section>
           )}
-
-          <section className="perfil-acoes">
-            <button onClick={logout} className="perfil-btn-sair">
-              Sair da conta
-            </button>
-          </section>
         </main>
       </div>
 

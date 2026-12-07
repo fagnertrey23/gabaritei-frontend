@@ -53,6 +53,21 @@
   border-color: var(--border, #cbd5e1);
 }
 
+/* Voltar mais discreto */
+.btn-voltar-discreto {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground, #6b7280);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.btn-voltar-discreto:hover {
+  color: var(--primary, #3b82f6);
+  background: transparent;
+}
+
 .perfil-header h1 {
   font-size: 1.5rem;
   color: var(--foreground, #111);
@@ -340,8 +355,22 @@
   transition: all 0.15s;
 }
 
-.perfil-btn-salvar:hover {
-  background-color: #2563eb;
+.perfil-btn-cancelar-edicao {
+  padding: 0.5rem 1rem;
+  background-color: var(--muted, #f1f5f9);
+  color: var(--foreground, #111);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s;
+  margin-right: 0.75rem;
+}
+
+.perfil-btn-cancelar-edicao:hover {
+  background-color: #e2e8f0;
 }
 
 /* =========================================
@@ -496,32 +525,22 @@
   font-style: italic;
 }
 
-/* =========================================
-   AÇÕES - Sair da conta (mesmo tamanho do alterar senha, alinhado esquerda)
-   ========================================= */
-.perfil-acoes {
+.perfil-sair-container {
   display: flex;
-  gap: 0.75rem;
-}
-
-.perfil-btn-editar,
-.perfil-btn-cancelar,
-.perfil-btn-sair {
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  border: none;
-  width: 100%;
-  max-width: 260px;
+  justify-content: flex-end;
+  margin-top: 1rem;
 }
 
 .perfil-btn-sair {
   background-color: var(--error-bg, #fef2f2);
   color: var(--error, #dc2626);
   border: 1px solid var(--error, #dc2626);
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
 }
 
 .perfil-btn-sair:hover {
