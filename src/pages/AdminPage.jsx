@@ -189,7 +189,7 @@ const UserManagement = ({ token, usuarioLogado }) => {
                 </thead>
                 <tbody>
                     {users.map(user => {
-                        const isEditing = editando === userId;
+                        const isEditing = editando === user.id;
                         const c = camposEdit[user.id] || { nome: user.nome || '', email: user.email || '', senha: '', foto_url: user.foto_url || '', role: user.role || 'user' };
                         const est = estatisticas[user.id];
                         const estLoading = estatisticasLoading[user.id];
