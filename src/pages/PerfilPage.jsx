@@ -298,7 +298,7 @@ const PerfilPage = () => {
                       {nomeFinal.charAt(0).toUpperCase()}
                     </div>
                   )}
-                  {editando && fotoUrl && (
+                  {editando && (
                     <>
                       <div className="perfil-foto-acoes">
                         <label className="perfil-foto-label">
@@ -310,9 +310,11 @@ const PerfilPage = () => {
                           />
                           📷 Alterar foto
                         </label>
-                        <button onClick={removerFoto} className="perfil-foto-remover">
-                          🗑️ Remover
-                        </button>
+                        {fotoUrl && (
+                          <button onClick={removerFoto} className="perfil-foto-remover">
+                            🗑️ Remover
+                          </button>
+                        )}
                       </div>
                       <p className="perfil-foto-ajuda">
                         Arraste a foto para ajustar no círculo · JPEG, PNG ou GIF · Máx. 2 MB
