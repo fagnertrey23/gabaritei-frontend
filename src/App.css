@@ -150,6 +150,16 @@
   color: var(--foreground);
 }
 
+.perfil-header-foto {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background-color: var(--background);
+  display: block;
+}
+
 /* =========================================
    2. LAYOUT PRINCIPAL (Sidebar + Main)
 ========================================= */

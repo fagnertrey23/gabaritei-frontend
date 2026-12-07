@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ThemeContext } from './context/ThemeContext';
@@ -27,6 +27,16 @@ function App() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { token, logout, user } = useContext(AuthContext);
   const location = useLocation();
+  const [fotoPerfil, setFotoPerfil] = useState('');
+
+  useEffect(() => {
+    if (token && user && user.email) {
+      const foto = localStorage.getItem(`gab_foto_url_${user.email}`);
+      if (foto) setFotoPerfil(foto);
+    } else {
+      setFotoPerfil('');
+    }
+  }, [token, user]);
 
   // Nao mostra o header nas paginas de login e registro
   const showHeader = !['/login', '/registrar', '/esqueci-senha', '/redefinir-senha'].some(path => location.pathname.startsWith(path));
@@ -53,7 +63,11 @@ function App() {
             </button>
             {token && (
               <Link to="/perfil" className="btn-perfil-header" title="Meu Perfil">
-                👤
+                {fotoPerfil ? (
+                  <img src={fotoPerfil} alt="Foto de perfil" className="perfil-header-foto" />
+                ) : (
+                  '👤'
+                )}
               </Link>
             )}
           </div>

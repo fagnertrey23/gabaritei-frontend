@@ -25,11 +25,6 @@ const PerfilPage = () => {
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
   useEffect(() => {
-    const fotoSalva = localStorage.getItem('gab_foto_url');
-    if (fotoSalva) setFotoUrl(fotoSalva);
-  }, []);
-
-  useEffect(() => {
     if (!token) {
       setLoading(false);
       return;
@@ -63,6 +58,7 @@ const PerfilPage = () => {
   }, [token, logout]);
 
   const emailFinal = dadosUsuario ? dadosUsuario.email : (user ? user.email : '-');
+  const fotoStorageKey = `gab_foto_url_${emailFinal}`;
   const papelFinal = dadosUsuario
     ? dadosUsuario.role === 'admin'
       ? 'Administrador'
@@ -77,6 +73,11 @@ const PerfilPage = () => {
     dadosUsuario && dadosUsuario.nome
       ? dadosUsuario.nome
       : nomeExibicao || extrairNome(emailFinal);
+
+  useEffect(() => {
+    const fotoSalva = localStorage.getItem(fotoStorageKey);
+    if (fotoSalva) setFotoUrl(fotoSalva);
+  }, [emailFinal, fotoStorageKey]);
 
   const salvarNome = async () => {
     const nome = nomeExibicao.trim();
@@ -122,7 +123,7 @@ const PerfilPage = () => {
     const reader = new FileReader();
     reader.onload = (event) => {
       const url = event.target.result;
-      localStorage.setItem('gab_foto_url', url);
+      localStorage.setItem(fotoStorageKey, url);
       setFotoUrl(url);
       toast.success('Foto atualizada com sucesso!');
     };
@@ -130,7 +131,7 @@ const PerfilPage = () => {
   };
 
   const removerFoto = () => {
-    localStorage.removeItem('gab_foto_url');
+    localStorage.removeItem(fotoStorageKey);
     setFotoUrl('');
     toast.success('Foto removida.');
   };
