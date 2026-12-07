@@ -10,7 +10,7 @@ if (!import.meta.env.VITE_API_URL) {
 export const API_ENDPOINTS = {
   auth: {
     login: `${API_URL}/api/auth/login`,
-    register: `${API_URL}/api/auth/register`,
+    register: `${API_URL}/api/auth/registrar`,
     verifyToken: `${API_URL}/api/auth/verify-token`,
     forgotPassword: `${API_URL}/api/auth/forgot-password`,
     resetPassword: `${API_URL}/api/auth/reset-password`,
