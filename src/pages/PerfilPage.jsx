@@ -27,6 +27,8 @@ const PerfilPage = () => {
   const [fotoAberta, setFotoAberta] = useState(false);
   // Posição da foto dentro do círculo (arrastar)
   const [fotoPos, setFotoPos] = useState({ x: 50, y: 50 });
+  // Controla se está arrastando para não abrir modal
+  const [arrastando, setArrastando] = useState(false);
 
   useEffect(() => {
     if (!token) {
@@ -180,7 +182,13 @@ const PerfilPage = () => {
     }
   };
 
-  const abrirFoto = () => {
+  const abrirFoto = (e) => {
+    // Se estava arrastando, não abre o modal
+    if (arrastando) {
+      setArrastando(false);
+      e.stopPropagation();
+      return;
+    }
     if (fotoUrl) setFotoAberta(true);
   };
 
@@ -188,12 +196,14 @@ const PerfilPage = () => {
 
   const handleFotoMouseDown = (e) => {
     if (!editando || !fotoUrl) return;
+    e.preventDefault();
     const container = e.currentTarget;
     const startX = e.clientX;
     const startY = e.clientY;
     const startPos = { ...fotoPos };
 
     const onMove = (ev) => {
+      ev.preventDefault();
       const dx = ev.clientX - startX;
       const dy = ev.clientY - startY;
       let nx = startPos.x + (dx / container.clientWidth) * 100;
@@ -201,15 +211,49 @@ const PerfilPage = () => {
       nx = Math.max(0, Math.min(100, nx));
       ny = Math.max(0, Math.min(100, ny));
       setFotoPos({ x: nx, y: ny });
+      setArrastando(true);
     };
 
     const onUp = () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseup', onUp);
+      // Pequeno delay para permitir o clique se não moveu muito
+      setTimeout(() => setArrastando(false), 150);
     };
 
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
+  };
+
+  const handleFotoTouchStart = (e) => {
+    if (!editando || !fotoUrl) return;
+    const touch = e.touches[0];
+    const container = e.currentTarget;
+    const startX = touch.clientX;
+    const startY = touch.clientY;
+    const startPos = { ...fotoPos };
+
+    const onMove = (ev) => {
+      const touch = ev.touches[0];
+      ev.preventDefault();
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      let nx = startPos.x + (dx / container.clientWidth) * 100;
+      let ny = startPos.y + (dy / container.clientHeight) * 100;
+      nx = Math.max(0, Math.min(100, nx));
+      ny = Math.max(0, Math.min(100, ny));
+      setFotoPos({ x: nx, y: ny });
+      setArrastando(true);
+    };
+
+    const onEnd = () => {
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onEnd);
+      setTimeout(() => setArrastando(false), 150);
+    };
+
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onEnd);
   };
 
   if (loading) return (
@@ -237,9 +281,10 @@ const PerfilPage = () => {
                     <div
                       className="perfil-foto-inner"
                       onMouseDown={handleFotoMouseDown}
+                      onTouchStart={handleFotoTouchStart}
                       onClick={abrirFoto}
                       style={{
-                        transform: `translate(${-fotoPos.x}%, ${-fotoPos.y}%)`,
+                        objectPosition: `${fotoPos.x}% ${fotoPos.y}%`,
                       }}
                     >
                       <img src={fotoUrl} alt="Foto de perfil" className="perfil-foto" />
