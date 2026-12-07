@@ -47,6 +47,11 @@ const PerfilPage = () => {
         if (response.ok) {
           const data = await response.json();
           setDadosUsuario(data.user);
+          // Foto de perfil persistida no servidor (sincronizada entre dispositivos)
+          if (data.user && data.user.foto_url) {
+            setFotoUrl(data.user.foto_url);
+            localStorage.setItem(fotoStorageKey, data.user.foto_url);
+          }
           if (data.user && data.user.nome) {
             setNomeExibicao(data.user.nome);
           }
@@ -150,22 +155,58 @@ const PerfilPage = () => {
       return;
     }
     const reader = new FileReader();
-    reader.onload = (event) => {
+    reader.onload = async (event) => {
       const url = event.target.result;
       localStorage.setItem(fotoStorageKey, url);
       setFotoUrl(url);
       setFotoPos({ x: 50, y: 50 });
       setFotoPosSalva({ x: 50, y: 50 });
+
+      // Persiste a foto no servidor para sincronizar entre dispositivos
+      try {
+        const resposta = await fetch(API_ENDPOINTS.auth.alterarFoto, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ foto_url: url }),
+        });
+        if (!resposta.ok) {
+          console.warn('Não foi possível salvar a foto no servidor.');
+        }
+      } catch (err) {
+        console.warn('Servidor indisponível para salvar foto.', err);
+      }
+
       toast.success('Foto atualizada com sucesso!');
     };
     reader.readAsDataURL(arquivo);
   };
 
-  const removerFoto = () => {
+  const removerFoto = async () => {
     localStorage.removeItem(fotoStorageKey);
     setFotoUrl('');
     setFotoPos({ x: 50, y: 50 });
     setFotoPosSalva({ x: 50, y: 50 });
+
+    // Remove a foto no servidor para sincronizar entre dispositivos
+    try {
+      const resposta = await fetch(API_ENDPOINTS.auth.alterarFoto, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ foto_url: '' }),
+      });
+      if (!resposta.ok) {
+        console.warn('Não foi possível remover a foto no servidor.');
+      }
+    } catch (err) {
+      console.warn('Servidor indisponível para remover foto.', err);
+    }
+
     toast.success('Foto removida.');
   };
 

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ThemeContext } from './context/ThemeContext';
 import { AuthContext } from './context/AuthContext';
+import { API_ENDPOINTS } from './config/api';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
@@ -36,6 +37,32 @@ function App() {
     } else {
       setFotoPerfil('');
     }
+  }, [token, user]);
+
+  // Sincroniza a foto de perfil do servidor (persistida entre dispositivos)
+  useEffect(() => {
+    if (!token || !user || !user.email) return;
+    const carregarFotoServidor = async () => {
+      try {
+        const response = await fetch(API_ENDPOINTS.auth.verifyToken, {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data.user && data.user.foto_url) {
+            const chave = `gab_foto_url_${user.email}`;
+            localStorage.setItem(chave, data.user.foto_url);
+            setFotoPerfil(data.user.foto_url);
+          }
+        }
+      } catch (err) {
+        console.warn('Não foi possível sincronizar a foto do servidor.', err);
+      }
+    };
+    carregarFotoServidor();
   }, [token, user]);
 
   // Nao mostra o header nas paginas de login e registro

@@ -14,6 +14,7 @@ export const API_ENDPOINTS = {
     verifyToken: `${API_URL}/api/auth/verify-token`,
     alterarSenha: `${API_URL}/api/auth/alterar-senha`,
     alterarNome: `${API_URL}/api/auth/alterar-nome`,
+    alterarFoto: `${API_URL}/api/auth/alterar-foto`,
     forgotPassword: `${API_URL}/api/auth/forgot-password`,
     resetPassword: `${API_URL}/api/auth/reset-password`,
   },
