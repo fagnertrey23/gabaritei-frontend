@@ -12,14 +12,6 @@ const extrairNome = (email) => {
   return parteAntesArroba.charAt(0).toUpperCase() + parteAntesArroba.slice(1);
 };
 
-// Gera URL do Gravatar baseado no email (foto padrão se não houver)
-const gerarGravatar = (email) => {
-  if (!email) return '';
-  // Gravatar requer MD5, que não está disponível sem dependência extra.
-  // Retornamos vazio para usar o placeholder com iniciais.
-  return '';
-};
-
 const PerfilPage = () => {
   const { token, user, logout } = useContext(AuthContext);
   const [dadosUsuario, setDadosUsuario] = useState(null);
@@ -32,10 +24,8 @@ const PerfilPage = () => {
   const [confirmarSenha, setConfirmarSenha] = useState('');
 
   useEffect(() => {
-    // Carrega dados salvos localmente (nome de exibição e foto)
-    const nomeSalvo = localStorage.getItem('gab_nome_exibicao');
+    // Carrega foto salva localmente
     const fotoSalva = localStorage.getItem('gab_foto_url');
-    if (nomeSalvo) setNomeExibicao(nomeSalvo);
     if (fotoSalva) setFotoUrl(fotoSalva);
   }, []);
 
@@ -55,13 +45,13 @@ const PerfilPage = () => {
         if (response.ok) {
           const data = await response.json();
           setDadosUsuario(data.user);
-          // Se não tem nome salvo, usa o extraído do email
-          if (!nomeExibicao && data.user) {
-            setNomeExibicao(extrairNome(data.user.email));
+          // Inicializa nome de exibição com o nome do banco, se houver
+          if (data.user && data.user.nome) {
+            setNomeExibicao(data.user.nome);
           }
-          // Se não tem foto salva, usa Gravatar
+          // Se não tem foto salva, usa placeholder com iniciais
           if (!fotoUrl && data.user) {
-            setFotoUrl(gerarGravatar(data.user.email));
+            setFotoUrl('');
           }
         } else {
           toast.error('Sessão expirada. Faça login novamente.');
@@ -75,21 +65,41 @@ const PerfilPage = () => {
       }
     };
     carregarPerfil();
-  }, [token, logout, nomeExibicao, fotoUrl]);
+  }, [token, logout, fotoUrl]);
 
-  const nomeFinal = nomeExibicao || (user ? extrairNome(user.email) : 'Usuário');
+  const nomeFinal = nomeExibicao || extrairNome(emailFinal);
   const emailFinal = dadosUsuario ? dadosUsuario.email : (user ? user.email : '-');
   const papelFinal = dadosUsuario ? (dadosUsuario.role === 'admin' ? 'Administrador' : 'Usuário') : (user ? (user.role === 'admin' ? 'Administrador' : 'Usuário') : '-');
 
-  const salvarNome = () => {
+  const salvarNome = async () => {
     const nome = nomeExibicao.trim();
     if (!nome) {
       toast.error('Digite um nome de exibição.');
       return;
     }
-    localStorage.setItem('gab_nome_exibicao', nome);
-    toast.success('Nome atualizado com sucesso!');
-    setEditando(false);
+    try {
+      const response = await fetch(API_ENDPOINTS.auth.alterarNome, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ nome }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        toast.success('Nome atualizado com sucesso!');
+        // Atualiza o contexto de auth com o novo nome
+        const usuarioAtualizado = { ...dadosUsuario, nome: data.nome || nome };
+        setDadosUsuario(usuarioAtualizado);
+        setEditando(false);
+      } else {
+        const data = await response.json().catch(() => ({}));
+        toast.error(data.erro || 'Falha ao atualizar nome.');
+      }
+    } catch (error) {
+      toast.error('Erro ao atualizar nome no servidor.');
+    }
   };
 
   const salvarFoto = (e) => {
@@ -128,7 +138,7 @@ const PerfilPage = () => {
       return;
     }
     try {
-      const response = await fetch(`${API_ENDPOINTS.auth.login.replace('/login', '/alterar-senha')}`, {
+      const response = await fetch(API_ENDPOINTS.auth.alterarSenha, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -286,10 +296,8 @@ const PerfilPage = () => {
       </div>
     </div>
   );
-
-  function editarSenhaDisponivel() {
-    return 'Este recurso depende de uma nova rota no backend. Enquanto isso, seus dados de acesso permanecem os mesmos.';
-  }
 };
+
+export default PerfilPage;
 
 export default PerfilPage;
