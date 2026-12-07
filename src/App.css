@@ -14,7 +14,7 @@
 }
 
 .header-sistema {
-  background-color: var(--card);
+  background-color: var(--primary, #3b82f6);
   border-bottom: 1px solid var(--border);
   padding: 0 1.5rem;
   display: flex;
@@ -32,10 +32,12 @@
   font-weight: 700;
   white-space: nowrap;
   letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
 }
 
 .header-sistema h1 a {
-  color: var(--foreground);
+  color: #ffffff;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -43,12 +45,14 @@
 }
 
 .header-sistema h1 a::before {
-  content: '';
-  display: inline-block;
+  content: none;
+}
+
+.logo-raio {
   width: 24px;
   height: 24px;
-  background: var(--primary);
-  border-radius: var(--radius-sm);
+  color: #a855f7;
+  display: block;
 }
 
 .main-nav {

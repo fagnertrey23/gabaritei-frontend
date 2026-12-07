@@ -46,7 +46,27 @@ function App() {
       <Toaster position="top-right" />
       {showHeader && (
         <header className="header-sistema">
-          <h1><Link to="/">Gabaritei</Link></h1>
+          <h1>
+            <Link to="/">
+              <svg
+                className="logo-raio"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2L15 8H9L12 2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M12 22L9 16H15L12 22Z"
+                  fill="currentColor"
+                />
+              </svg>
+              Gabaritei
+            </Link>
+          </h1>
           <nav className="main-nav">
             <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Questões</Link>
             <Link to="/cadernos" className={location.pathname.startsWith('/cadernos') ? 'active' : ''}>Cadernos</Link>

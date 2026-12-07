@@ -23,6 +23,10 @@ const PerfilPage = () => {
   const [novaSenha, setNovaSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  // Modal de foto ampliada
+  const [fotoAberta, setFotoAberta] = useState(false);
+  // Posição da foto dentro do círculo (arrastar)
+  const [fotoPos, setFotoPos] = useState({ x: 50, y: 50 });
 
   useEffect(() => {
     if (!token) {
@@ -125,6 +129,7 @@ const PerfilPage = () => {
       const url = event.target.result;
       localStorage.setItem(fotoStorageKey, url);
       setFotoUrl(url);
+      setFotoPos({ x: 50, y: 50 });
       toast.success('Foto atualizada com sucesso!');
     };
     reader.readAsDataURL(arquivo);
@@ -133,6 +138,7 @@ const PerfilPage = () => {
   const removerFoto = () => {
     localStorage.removeItem(fotoStorageKey);
     setFotoUrl('');
+    setFotoPos({ x: 50, y: 50 });
     toast.success('Foto removida.');
   };
 
@@ -174,6 +180,38 @@ const PerfilPage = () => {
     }
   };
 
+  const abrirFoto = () => {
+    if (fotoUrl) setFotoAberta(true);
+  };
+
+  const fecharFoto = () => setFotoAberta(false);
+
+  const handleFotoMouseDown = (e) => {
+    if (!editando || !fotoUrl) return;
+    const container = e.currentTarget;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startPos = { ...fotoPos };
+
+    const onMove = (ev) => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      let nx = startPos.x + (dx / container.clientWidth) * 100;
+      let ny = startPos.y + (dy / container.clientHeight) * 100;
+      nx = Math.max(0, Math.min(100, nx));
+      ny = Math.max(0, Math.min(100, ny));
+      setFotoPos({ x: nx, y: ny });
+    };
+
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
   if (loading) return (
     <div className="perfil-page">
       <div className="perfil-loading">Carregando perfil...</div>
@@ -196,34 +234,43 @@ const PerfilPage = () => {
               <div className="perfil-foto-wrapper">
                 <div className="perfil-foto-container">
                   {fotoUrl ? (
-                    <img src={fotoUrl} alt="Foto de perfil" className="perfil-foto" />
+                    <div
+                      className="perfil-foto-inner"
+                      onMouseDown={handleFotoMouseDown}
+                      onClick={abrirFoto}
+                      style={{
+                        transform: `translate(${-fotoPos.x}%, ${-fotoPos.y}%)`,
+                      }}
+                    >
+                      <img src={fotoUrl} alt="Foto de perfil" className="perfil-foto" />
+                    </div>
                   ) : (
                     <div className="perfil-foto-placeholder">
                       {nomeFinal.charAt(0).toUpperCase()}
                     </div>
                   )}
-                  {editando && (
+                  {editando && fotoUrl && (
                     <>
-                      <label className="perfil-foto-label">
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={salvarFoto}
-                          className="perfil-foto-input"
-                        />
-                        <span className="perfil-foto-badge">Alterar foto</span>
-                      </label>
-                      <button onClick={removerFoto} className="perfil-foto-remover">
-                        Remover foto
-                      </button>
+                      <div className="perfil-foto-acoes">
+                        <label className="perfil-foto-label">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={salvarFoto}
+                            className="perfil-foto-input"
+                          />
+                          📷 Alterar foto
+                        </label>
+                        <button onClick={removerFoto} className="perfil-foto-remover">
+                          🗑️ Remover
+                        </button>
+                      </div>
+                      <p className="perfil-foto-ajuda">
+                        Arraste a foto para ajustar no círculo · JPEG, PNG ou GIF · Máx. 2 MB
+                      </p>
                     </>
                   )}
                 </div>
-                {editando && (
-                  <p className="perfil-foto-ajuda">
-                    JPEG, PNG ou GIF. Máx. 2 MB.
-                  </p>
-                )}
               </div>
 
               <div className="perfil-dados-info">
@@ -350,6 +397,19 @@ const PerfilPage = () => {
           </section>
         </main>
       </div>
+
+      {/* Modal foto ampliada */}
+      {fotoAberta && fotoUrl && (
+        <div className="perfil-modal-overlay" onClick={fecharFoto}>
+          <div className="perfil-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="perfil-modal-fechar" onClick={fecharFoto}>
+              ✕
+            </button>
+            <img src={fotoUrl} alt="Foto de perfil ampliada" className="perfil-modal-foto" />
+            <p className="perfil-modal-legenda">Sua foto de perfil</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
