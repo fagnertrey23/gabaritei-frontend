@@ -3,7 +3,7 @@
    ========================================= */
 
 .perfil-page {
-  min-height: calc(100svh - 60px);
+  min-height: calc(100svh - 64px);
   padding: 1.5rem 1rem;
   background-color: var(--background, #f8fafc);
   display: flex;
@@ -22,6 +22,9 @@
   width: 100%;
 }
 
+/* =========================================
+   CABEÇALHO
+   ========================================= */
 .perfil-header {
   display: flex;
   align-items: center;
@@ -218,6 +221,45 @@
 }
 
 /* =========================================
+   BOTÃO EDITAR PERFIL (destaque no topo)
+   ========================================= */
+.perfil-btn-editar-principal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1.5rem;
+  background-color: var(--primary, #3b82f6);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  max-width: 260px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.perfil-btn-editar-principal:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+}
+
+.perfil-btn-editar-principal:active {
+  transform: translateY(0);
+}
+
+@media (min-width: 560px) {
+  .perfil-btn-editar-principal {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* =========================================
    CAMPOS EDITÁVEIS
    ========================================= */
 .perfil-campo-editavel {
@@ -313,10 +355,47 @@
 }
 
 /* =========================================
-   ALTERAR SENHA
+   ALTERAR SENHA (aparece após clique)
    ========================================= */
+/* Botão toggle para revelar o formulário */
+.perfil-btn-alterar-senha-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--muted, #f1f5f9);
+  color: var(--foreground, #111);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  max-width: 260px;
+  transition: all 0.2s;
+}
+
+.perfil-btn-alterar-senha-toggle:hover {
+  background-color: #e2e8f0;
+  border-color: var(--border, #cbd5e1);
+}
+
+@media (min-width: 560px) {
+  .perfil-btn-alterar-senha-toggle {
+    width: auto;
+    max-width: none;
+  }
+}
+
 .perfil-senha {
   margin-bottom: 1.5rem;
+  animation: perfilFadeIn 0.3s ease;
+}
+
+@keyframes perfilFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .perfil-form-senha {
@@ -358,6 +437,24 @@
   background-color: #2563eb;
 }
 
+.perfil-btn-cancelar-senha {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--muted, #f1f5f9);
+  color: var(--foreground, #111);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s;
+}
+
+.perfil-btn-cancelar-senha:hover {
+  background-color: #e2e8f0;
+}
+
 .perfil-senha-aviso {
   font-size: 0.8rem;
   color: var(--muted-foreground, #6b7280);
@@ -388,28 +485,12 @@
   max-width: 200px;
 }
 
-.perfil-btn-editar {
-  background-color: var(--primary, #3b82f6);
-  color: #ffffff;
-}
-
-.perfil-btn-editar:hover {
-  background-color: #2563eb;
-}
-
-.perfil-btn-cancelar {
-  background-color: var(--muted, #f1f5f9);
-  color: var(--foreground, #111);
-}
-
-.perfil-btn-cancelar:hover {
-  background-color: #e2e8f0;
-}
-
 .perfil-btn-sair {
   background-color: var(--error-bg, #fef2f2);
   color: var(--error, #dc2626);
   border: 1px solid var(--error, #dc2626);
+  width: 100%;
+  max-width: none;
 }
 
 .perfil-btn-sair:hover {
@@ -456,5 +537,11 @@
 
   .perfil-nome {
     font-size: 1.5rem;
+  }
+
+  .perfil-btn-editar-principal,
+  .perfil-btn-alterar-senha-toggle {
+    width: 100%;
+    max-width: none;
   }
 }

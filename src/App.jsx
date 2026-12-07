@@ -56,9 +56,6 @@ function App() {
                 👤
               </Link>
             )}
-            {token && (
-              <button onClick={logout} className="btn-logout">Sair</button>
-            )}
           </div>
         </header>
       )}
