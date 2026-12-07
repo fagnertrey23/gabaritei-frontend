@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthContext } from './AuthContext';
@@ -27,21 +27,28 @@ export const AuthProvider = ({ children }) => {
         if (response.ok) {
           setUser(data.user);
         } else {
-          // Token inválido ou expirado no backend
-          console.error("Token inválido ou expirado:", data.erro);
-          logout();
+          // Token invalido ou expirado (401/403): desloga. Erro de servidor (500):
+          // so indica que nao conseguiu carregar, nao desloga automaticamente.
+          if (response.status === 401 || response.status === 403) {
+            console.error("Token invalido ou expirado:", data.erro);
+            logout();
+          } else {
+            console.error("Falha ao verificar token (status " + response.status + "):", data.erro);
+            setUser(null);
+          }
         }
       } catch (error) {
         console.error("Erro ao verificar token:", error);
-        logout(); // Logout em caso de erro de rede ou outro problema
+        // Erro de rede ou servidor indisponivel: nao desloga, apenas zera o usuario
+        setUser(null);
       }
     }
-    setLoading(false); // Finaliza o estado de carregamento
-  }, []); // Dependências vazias para que a função não seja recriada em cada render
+    setLoading(false);
+  }, []); // Dependencias vazias para que a funcao nao seja recriada em cada render
 
   useEffect(() => {
     verifyTokenAndLoadUser();
-  }, [verifyTokenAndLoadUser]); // Executa apenas uma vez no montagem do componente
+  }, [verifyTokenAndLoadUser]); // Executa apenas uma vez na montagem do componente
 
   const handleAuthResponse = (data) => {
     localStorage.setItem('token', data.token);
@@ -79,7 +86,8 @@ export const AuthProvider = ({ children }) => {
       if (!response.ok) {
         throw new Error(data.erro || 'Falha no registro');
       }
-      toast.success('Conta criada com sucesso! Agora faça o login.');
+      handleAuthResponse(data);
+      toast.success('Conta criada com sucesso! Agora faca o login.');
       navigate('/login');
     } catch (error) {
       toast.error(error.message);
@@ -91,7 +99,7 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     setUser(null);
     navigate('/login');
-    toast('Você saiu da sua conta.');
+    toast('Voce saiu da sua conta.');
   }, [navigate]);
 
   const value = { token, user, loading, login, logout, registrar };
