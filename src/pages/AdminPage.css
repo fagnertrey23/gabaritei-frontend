@@ -498,4 +498,46 @@
     .actions button {
       width: 100%;
     }
+
+    /* Tabela responsiva em mobile: scroll horizontal para não quebrar o layout */
+    .user-management {
+      overflow-x: auto;
+    }
+    .user-management table {
+      min-width: 700px; /* força largura minima para scroll */
+    }
+
+    /* Esconder colunas menos importantes em celular */
+    .user-management th:nth-child(2),  /* ID */
+    .user-management td:nth-child(2),
+    .user-management th:nth-child(7),  /* Ultimo acesso */
+    .user-management td:nth-child(7),
+    .user-management th:nth-child(8),  /* Estatisticas */
+    .user-management td:nth-child(8) {
+      display: none;
+    }
+
+    .user-management-header h2 {
+      font-size: 1.2rem;
+    }
+    .user-management-header .user-management-subtitle {
+      font-size: 0.85rem;
+    }
+
+    .admin-foto-mini,
+    .admin-foto-placeholder {
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      font-size: 0.8rem;
+    }
+
+    .cell-estatisticas {
+      min-width: auto;
+    }
+
+    .btn-ver-estatisticas {
+      padding: 3px 8px;
+      font-size: 0.7rem;
+    }
 }
