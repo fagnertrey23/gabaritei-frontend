@@ -53,9 +53,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(8px);
-  background-color: rgba(var(--card), 0.9);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+  background-color: rgba(var(--card), 0.95);
 }
 
 .header-sistema .header-left {
@@ -109,10 +109,11 @@
   display: flex;
   gap: var(--space-1);
   align-items: center;
-  background-color: var(--secondary);
+  background: var(--gradient-secondary);
   padding: var(--space-1);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .main-nav a {
@@ -124,17 +125,39 @@
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
   white-space: nowrap;
+  position: relative;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 1px;
+  transition: all var(--transition-fast);
+  transform: translateX(-50%);
 }
 
 .main-nav a:hover {
-  color: var(--foreground);
-  background-color: var(--secondary-hover);
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.main-nav a:hover::after {
+  width: 80%;
 }
 
 .main-nav a.active {
   background: var(--gradient-primary);
   color: var(--primary-foreground);
   box-shadow: var(--shadow-primary);
+}
+
+.main-nav a.active::after {
+  width: 0;
 }
 
 /* Ações do Header */
@@ -1366,6 +1389,10 @@
   .main-nav a {
     font-size: var(--text-xs);
     padding: var(--space-2) var(--space-3);
+  }
+
+  .main-nav a::after {
+    display: none;
   }
 
   .header-actions {
