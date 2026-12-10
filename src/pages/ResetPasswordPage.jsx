@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import toast, { Toaster } from 'react-hot-toast';
+import './ResetPasswordPage.css';
 
 const ResetPasswordPage = () => {
     const { token } = useParams();

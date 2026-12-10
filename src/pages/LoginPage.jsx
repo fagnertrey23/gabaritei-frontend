@@ -14,27 +14,52 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="auth-container">
-      
-      <form onSubmit={handleSubmit} className="auth-form">
-        <h2>Meu Sistema de Questões</h2>
-        <p>Acesse sua conta para continuar.</p>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+    <div className="auth-page">
+      <Toaster position="top-right" />
+      <div className="auth-container">
+        <div className="auth-card">
+          <div className="auth-header">
+            <h1>Gabaritei</h1>
+            <p>Entre na sua conta para continuar estudando</p>
+          </div>
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="email"
+                placeholder="seu@email.com"
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="senha">Senha</label>
+              <input
+                type="password"
+                id="senha"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                required
+                autoComplete="current-password"
+                placeholder="••••••••"
+              />
+            </div>
+            <div className="form-options">
+              <label className="remember-me">
+                <input type="checkbox" /> Lembrar-me
+              </label>
+              <Link to="/esqueci-senha" className="forgot-link">Esqueci minha senha</Link>
+            </div>
+            <button type="submit" className="btn-submit">Entrar</button>
+          </form>
+          <div className="auth-footer">
+            Não tem uma conta? <Link to="/registrar">Crie uma grátis</Link>
+          </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="senha">Senha</label>
-          <input type="password" id="senha" value={senha} onChange={(e) => setSenha(e.target.value)} required />
-        </div>
-        <button type="submit" className="btn-auth">Entrar</button>
-        <div className="auth-link">
-          Não tem uma conta? <Link to="/registrar">Registre-se</Link>
-        </div>
-        <div className="auth-link">
-          <Link to="/esqueci-senha">Esqueci minha senha</Link>
-        </div>
-      </form>
+      </div>
     </div>
   );
 };

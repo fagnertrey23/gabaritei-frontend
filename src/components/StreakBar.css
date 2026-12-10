@@ -1,45 +1,194 @@
+/* =========================================
+   STREAK BAR - Componente Moderno
+   ========================================= */
+
 .streak-bar {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 1.5rem;
-  background-color: var(--background-light);
-  padding: 4px 12px;
-  border-radius: 8px;
+  gap: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+  background-color: rgba(var(--card), 0.9);
+  animation: slideDown var(--transition-normal);
 }
 
-.streak-item, .daily-goal-item {
-  display: flex;
+.streak-item {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--text-color);
+  gap: var(--space-2);
+  color: var(--foreground);
 }
 
 .streak-icon {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   line-height: 1;
+  animation: bounce-subtle 2s infinite;
 }
 
 .streak-count {
-  font-weight: bold;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--primary);
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.streak-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 var(--space-1);
+}
+
+.daily-goal-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
 }
 
 .daily-goal-text {
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.daily-current {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--primary);
+}
+
+.daily-separator {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.daily-target {
   font-weight: 500;
+  color: var(--muted-foreground);
 }
 
 .progress-bar-container {
-  width: 70px;
+  width: 100px;
   height: 8px;
-  background-color: var(--border-color);
-  border-radius: 4px;
+  background: var(--muted);
+  border-radius: var(--radius-full);
   overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .progress-bar {
   height: 100%;
-  background-color: var(--success-color);
-  border-radius: 4px;
-  transition: width 0.3s ease-in-out;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow), background var(--transition-normal);
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.progress-bar.complete {
+  background: var(--gradient-success);
+}
+
+.daily-complete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--success-light);
+  color: var(--success);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  animation: scaleIn var(--transition-fast);
+}
+
+/* Animação shimmer para a barra de progresso */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Tema escuro - ajustes */
+[data-theme='dark'] .streak-bar {
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .streak-divider {
+  background: var(--border);
+}
+
+[data-theme='dark'] .progress-bar-container {
+  background: var(--muted);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .streak-bar {
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .streak-label {
+    display: none;
+  }
+
+  .progress-bar-container {
+    width: 80px;
+  }
+
+  .daily-target {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .streak-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .streak-divider {
+    display: none;
+  }
+
+  .progress-bar-container {
+    width: 100%;
+    order: 3;
+  }
+
+  .daily-goal-item {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

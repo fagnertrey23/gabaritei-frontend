@@ -4,6 +4,7 @@ import { API_URL } from '../config/api';
 import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import './QuestoesPage.css';
 
 function QuestoesPage() {
   const { token, logout } = useContext(AuthContext);
@@ -482,156 +483,173 @@ function QuestoesPage() {
 
 
   return (
-    <div className="layout-principal">
-      <aside className="sidebar-filtros">
-        <div className="filtros-grid">
-          <div className="campo-filtro">
-            <label>Disciplina:</label>
-            <select value={filtroDisciplina} onChange={handleChangeDisciplina}>
-              <option value="">Todas</option>
-              {opcoesFiltro.disciplinas.map(disciplina => (
-                <option key={disciplina} value={disciplina}>{disciplina}</option>
-              ))}
-            </select>
-          </div>
-          <div className="campo-filtro">
-            <label>Assunto:</label>
-            <select value={getAssuntoSelectValue()} onChange={handleChangeAssunto} disabled={!filtroDisciplina}>
-              <option value="">Todos</option>
-              {filtroDisciplina && opcoesFiltro.assuntosPaiPorDisciplina[filtroDisciplina]?.map(pai => {
-                const chave = `${filtroDisciplina}|${pai}`;
-                const filhos = opcoesFiltro.filhosPorAssuntoPai[chave] || [];
-                // Se tem filhos, mostra optgroup
-                if (filhos.length > 0) {
-                  return (
-                    <optgroup key={pai} label={`📂 ${pai}`}>
-                      <option value={`__pai__:${pai}`}>📌 Todos os assuntos de {pai}</option>
-                      {filhos.map(filho => (
-                        <option key={filho} value={filho}>{filho}</option>
-                      ))}
-                    </optgroup>
-                  );
-                }
-                // Se não tem filhos, mostra como opção simples
-                return <option key={pai} value={pai}>{pai}</option>;
-              })}
-            </select>
-            {filtroAssuntoPai && (
-              <small style={{ color: 'var(--primary)', fontWeight: 600, display: 'block', marginTop: 4 }}>
-                📌 Filtrando por assunto pai: <strong>{filtroAssuntoPai}</strong> (todas as questões)
-              </small>
-            )}
-                    </div>
-          <div className="campo-filtro">
-            <label>Sub-Assunto:</label>
-            <select
-              value={filtroSubAssunto}
-              onChange={handleSubAssuntoChange}
-              disabled={!filtroAssuntoPai}
-            >
-              <option value="">Todos</option>
-              {filtroAssuntoPai && (() => {
-                const chave = `${filtroDisciplina}|${filtroAssuntoPai}`;
-                const filhos = opcoesFiltro.filhosPorAssuntoPai[chave] || [];
-                return filhos.map(filho => (
-                  <option key={filho} value={filho}>{filho}</option>
-                ));
-              })()}
-            </select>
-            {filtroSubAssunto && (
-              <small style={{ color: 'var(--primary)', fontWeight: 600, display: 'block', marginTop: 4 }}>
-                📌 Sub-assunto selecionado: <strong>{filtroSubAssunto}</strong>
-              </small>
+    <div className="questoes-page">
+      <header className="questoes-header">
+        <div className="questoes-header-content">
+          <div className="questoes-header-top">
+            <h1>Questões</h1>
+            {token && (
+              <button className="btn-primario btn-novo-caderno" onClick={handleSalvarCadernoClick}>
+                + Salvar Filtros como Caderno
+              </button>
             )}
           </div>
-          <div className="campo-filtro">
-            <label>Banca:</label>
-            <select value={filtroBanca} onChange={(e) => setFiltroBanca(e.target.value)}>
-              <option value="">Todas</option>
-              {opcoesFiltro.bancas.map(banca => (
-                <option key={banca} value={banca}>{banca}</option>
-              ))}
-            </select>
-          </div>
-          <div className="campo-filtro">
-            <label>Ano:</label>
-            <select value={filtroAno} onChange={(e) => setFiltroAno(e.target.value)}>
-              <option value="">Todos</option>
-              {opcoesFiltro.anos.map(ano => (
-                <option key={ano} value={ano}>{ano}</option>
-              ))}
-            </select>
-          </div>
-          <fieldset className="fieldset-filtros-status">
-            <legend>Status da Questão</legend>
-            <label className="checkbox-label">
-                <input type="checkbox" name="respondidas" checked={statusFilters.respondidas} onChange={handleStatusFilterChange} />
-                Respondidas
-            </label>
-            <label className="checkbox-label">
-                <input type="checkbox" name="nao_respondidas" checked={statusFilters.nao_respondidas} onChange={handleStatusFilterChange} />
-                Não Respondidas
-            </label>
-            <label className="checkbox-label">
-                <input type="checkbox" name="corretas" checked={statusFilters.corretas} onChange={handleStatusFilterChange} />
-                Corretas
-            </label>
-            <label className="checkbox-label">
-                <input type="checkbox" name="incorretas" checked={statusFilters.incorretas} onChange={handleStatusFilterChange} />
-                Incorretas
-            </label>
-          </fieldset>
 
-          <div className="botoes-filtro-grupo">
-            <button type="button" onClick={handleSalvarCadernoClick} className="btn-primario">Salvar como Caderno</button>
-            <button type="button" onClick={limparFiltros} className="btn-secundario">Limpar Filtros</button>
-          </div>
-        </div>
-      </aside>
-      <main className="area-questoes">
-          {mostrarModalSalvar && (
-            <div className="modal-overlay">
-              <div className="modal-content">
-                <h3>Salvar Caderno de Questões</h3>
-                <p>Crie um caderno com os filtros selecionados atualmente.</p>
-                <form onSubmit={handleSalvarCaderno}>
-                  <div className="form-group">
-                    <label>Nome do Caderno</label>
-                    <input
-                      type="text"
-                      value={nomeNovoCaderno}
-                      onChange={(e) => setNomeNovoCaderno(e.target.value)}
-                      placeholder="Ex: Foco FCC - Direito Administrativo"
-                      required
-                    />
-                  </div>
-                  <div className="modal-botoes">
-                    <button type="button" className="btn-secundario" onClick={() => setMostrarModalSalvar(false)}>Cancelar</button>
-                    <button type="submit" className="btn-primario">Salvar Caderno</button>
-                  </div>
-                </form>
+          <div className="filtros-wrapper">
+            <div className="filtros-row">
+              <div className="filtro-grupo">
+                <label>Disciplina</label>
+                <select value={filtroDisciplina} onChange={handleChangeDisciplina}>
+                  <option value="">Todas</option>
+                  {opcoesFiltro.disciplinas?.map(disciplina => (
+                    <option key={disciplina} value={disciplina}>{disciplina}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="filtro-grupo">
+                <label>Assunto</label>
+                <select value={getAssuntoSelectValue()} onChange={handleChangeAssunto} disabled={!filtroDisciplina}>
+                  <option value="">Todos</option>
+                  {filtroDisciplina && opcoesFiltro.assuntosPaiPorDisciplina?.[filtroDisciplina]?.map(pai => {
+                    const chave = `${filtroDisciplina}|${pai}`;
+                    const filhos = opcoesFiltro.filhosPorAssuntoPai?.[chave] || [];
+                    if (filhos.length > 0) {
+                      return (
+                        <optgroup key={pai} label={`📂 ${pai}`}>
+                          <option value={`__pai__:${pai}`}>📌 Todos os assuntos de {pai}</option>
+                          {filhos.map(filho => (
+                            <option key={filho} value={filho}>{filho}</option>
+                          ))}
+                        </optgroup>
+                      );
+                    }
+                    return <option key={pai} value={pai}>{pai}</option>;
+                  })}
+                </select>
+                {filtroAssuntoPai && (
+                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 'var(--text-xs)' }}>
+                    📌 Filtrando por assunto pai: <strong>{filtroAssuntoPai}</strong>
+                  </span>
+                )}
+              </div>
+              <div className="filtro-grupo">
+                <label>Sub-Assunto</label>
+                <select
+                  value={filtroSubAssunto}
+                  onChange={handleSubAssuntoChange}
+                  disabled={!filtroAssuntoPai}
+                >
+                  <option value="">Todos</option>
+                  {filtroAssuntoPai && (() => {
+                    const chave = `${filtroDisciplina}|${filtroAssuntoPai}`;
+                    const filhos = opcoesFiltro.filhosPorAssuntoPai?.[chave] || [];
+                    return filhos.map(filho => (
+                      <option key={filho} value={filho}>{filho}</option>
+                    ));
+                  })()}
+                </select>
+                {filtroSubAssunto && (
+                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 'var(--text-xs)' }}>
+                    📌 Sub-assunto: <strong>{filtroSubAssunto}</strong>
+                  </span>
+                )}
+              </div>
+              <div className="filtro-grupo">
+                <label>Banca</label>
+                <select value={filtroBanca} onChange={(e) => setFiltroBanca(e.target.value)}>
+                  <option value="">Todas</option>
+                  {opcoesFiltro.bancas?.map(banca => (
+                    <option key={banca} value={banca}>{banca}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="filtro-grupo">
+                <label>Ano</label>
+                <select value={filtroAno} onChange={(e) => setFiltroAno(e.target.value)}>
+                  <option value="">Todos</option>
+                  {opcoesFiltro.anos?.map(ano => (
+                    <option key={ano} value={ano}>{ano}</option>
+                  ))}
+                </select>
               </div>
             </div>
-          )}
-          <div className="header-resultados">
-             <h2>{totalQuestoes > 0 ? `Foram encontradas ${totalQuestoes} questoes` : 'Nenhuma questao encontrada'}</h2>
-             <div className="itens-por-pagina">
-               <label>Questões por página:</label>
-               <select value={itensPorPagina} onChange={(e) => { setItensPorPagina(Number(e.target.value)); }}>
-                 <option value={5}>5</option>
-                 <option value={10}>10</option>
-                 <option value={20}>20</option>
-               </select>
-             </div>
-          </div>
-          {carregando ? (
-            <div className="skeleton-card">
-              <div className="skeleton-linha curta"></div>
-              <div className="skeleton-linha longa"></div>
-              <div className="skeleton-linha media"></div>
-              <div className="skeleton-box"></div>
+
+            <div className="filtro-botoes">
+              <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', alignItems: 'center' }}>
+                <legend style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: 'var(--space-2)' }}>Status</legend>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                  <input type="checkbox" name="respondidas" checked={statusFilters.respondidas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                  Respondidas
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                  <input type="checkbox" name="nao_respondidas" checked={statusFilters.nao_respondidas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                  Não Respondidas
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                  <input type="checkbox" name="corretas" checked={statusFilters.corretas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                  Corretas
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                  <input type="checkbox" name="incorretas" checked={statusFilters.incorretas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                  Incorretas
+                </label>
+              </fieldset>
+              {token && (
+                <button type="button" onClick={handleSalvarCadernoClick} className="btn-primario">Salvar como Caderno</button>
+              )}
+              <button type="button" onClick={limparFiltros} className="btn-limpar-filtros">Limpar Filtros</button>
             </div>
-          ) : questoes.length > 0 ? (
+          </div>
+        </div>
+      </header>
+
+      <main className="questoes-main">
+        {mostrarModalSalvar && (
+          <div className="modal-overlay">
+            <div className="modal-content">
+              <h3>Salvar Caderno de Questões</h3>
+              <p>Crie um caderno com os filtros selecionados atualmente.</p>
+              <form onSubmit={handleSalvarCaderno}>
+                <div className="form-group">
+                  <label>Nome do Caderno</label>
+                  <input
+                    type="text"
+                    value={nomeNovoCaderno}
+                    onChange={(e) => setNomeNovoCaderno(e.target.value)}
+                    placeholder="Ex: Foco FCC - Direito Administrativo"
+                    required
+                  />
+                </div>
+                <div className="modal-botoes">
+                  <button type="button" className="btn-secundario" onClick={() => setMostrarModalSalvar(false)}>Cancelar</button>
+                  <button type="submit" className="btn-primario">Salvar Caderno</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>
+          <h2 style={{ margin: 0, fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--text-primary)' }}>
+            {totalQuestoes > 0 ? `Foram encontradas ${totalQuestoes} questões` : 'Nenhuma questão encontrada'}
+          </h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+            <label style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>Questões por página:</label>
+            <select value={itensPorPagina} onChange={(e) => { setItensPorPagina(Number(e.target.value)); }} style={{ padding: 'var(--space-1) var(--space-3)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: 'var(--text-sm)', minHeight: '42px' }}>
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={20}>20</option>
+            </select>
+          </div>
+        </div>
+
+        {carregando ? (
+          <div className="skeleton-card">
+            <div className="skeleton-linha curta"></div>
+            <div className="skeleton-linha longa"></div>
+            <div className="skeleton-linha media"></div>
+          </div>
+        ) : questoes.length > 0 ? (
             <>
               {questoes.map((questao, index) => {
                 const numeroExibicao = (paginaAtual - 1) * itensPorPagina + index + 1;
@@ -754,13 +772,16 @@ function QuestoesPage() {
                             {totalPaginas > 1 && (
                 <div className="paginacao">
                   <button disabled={paginaAtual === 1} onClick={() => carregarQuestoes(filtroDisciplina, filtroAssunto, filtroAssuntoPai, filtroBanca, filtroAno, paginaAtual - 1, itensPorPagina, filtroSubAssunto)} className="btn-paginacao">Anterior</button>
-                  <span>Pagina {paginaAtual} de {totalPaginas}</span>
-                  <button disabled={paginaAtual === totalPaginas} onClick={() => carregarQuestoes(filtroDisciplina, filtroAssunto, filtroAssuntoPai, filtroBanca, filtroAno, paginaAtual + 1, itensPorPagina, filtroSubAssunto)} className="btn-paginacao">Proxima</button>
+                  <span>Página {paginaAtual} de {totalPaginas}</span>
+                  <button disabled={paginaAtual === totalPaginas} onClick={() => carregarQuestoes(filtroDisciplina, filtroAssunto, filtroAssuntoPai, filtroBanca, filtroAno, paginaAtual + 1, itensPorPagina, filtroSubAssunto)} className="btn-paginacao">Próxima</button>
                 </div>
               )}
             </>
           ) : (
-            <div className="feedback">Nenhuma questao encontrada com esses filtros.</div>
+            <div className="feedback">
+              <h3>Nenhuma questão encontrada</h3>
+              <p>Tente ajustar os filtros ou selecione outras opções.</p>
+            </div>
           )}
       </main>
     </div>

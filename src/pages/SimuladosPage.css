@@ -1,0 +1,380 @@
+/* =========================================
+   PÁGINA DE SIMULADOS - SimuladosPage.css
+   Design System unificado com App.css
+   ========================================= */
+
+.simulados-page {
+  min-height: calc(100svh - 64px);
+  padding: var(--space-8) var(--space-4);
+  background-color: var(--background);
+}
+
+.simulados-page .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.simulados-page .page-header h2 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.simulados-page .page-header h2 svg {
+  color: var(--primary);
+}
+
+/* Modal */
+.simulados-page .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  backdrop-filter: blur(4px);
+  animation: fadeIn var(--transition-fast);
+  padding: var(--space-4);
+}
+
+.simulados-page .modal-content {
+  background-color: var(--card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--border);
+  animation: scaleIn var(--transition-fast);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.simulados-page .modal-content h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 var(--space-6);
+}
+
+.simulados-page .modal-content h4 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin: var(--space-4) 0 var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Formulário no modal */
+.simulados-page .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.simulados-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.simulados-page .form-group label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.simulados-page .form-group input,
+.simulados-page .form-group select {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-base);
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-sans);
+  transition: all var(--transition-fast);
+}
+
+.simulados-page .form-group input:focus,
+.simulados-page .form-group select:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.simulados-page .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.simulados-page .filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.simulados-page .modal-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* Lista de simulados */
+.simulados-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.simulado-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  flex-wrap: wrap;
+}
+
+.simulado-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.simulado-card.status-em_andamento {
+  border-left: 4px solid var(--primary);
+}
+
+.simulado-card.status-finalizado {
+  border-left: 4px solid var(--success);
+}
+
+.simulado-card.status-pausado {
+  border-left: 4px solid var(--warning);
+}
+
+.simulado-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.simulado-info h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 var(--space-2);
+}
+
+.simulado-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.simulado-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.simulado-stats svg {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.simulado-stats .acerto svg {
+  color: var(--success);
+}
+
+.simulado-stats .erro svg {
+  color: var(--destructive);
+}
+
+/* Ações do simulado */
+.simulado-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-badge.em_andamento {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-light);
+}
+
+.status-badge.finalizado {
+  background-color: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-light);
+}
+
+.status-badge.pausado {
+  background-color: var(--warning-light);
+  color: var(--warning);
+  border: 1px solid var(--warning-light);
+}
+
+.simulado-actions .btn-primario,
+.simulado-actions .btn-secundario {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+/* Feedback vazio */
+.simulados-page .feedback {
+  text-align: center;
+  padding: var(--space-16) var(--space-4);
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.simulados-page .feedback h3 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 var(--space-2);
+}
+
+.simulados-page .feedback p {
+  color: var(--muted-foreground);
+  margin: 0 0 var(--space-6);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Skeleton loading */
+.simulados-page .skeleton-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.simulados-page .skeleton-linha {
+  height: 16px;
+  background: linear-gradient(90deg, var(--muted) 25%, var(--border) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.5s infinite;
+  margin-bottom: var(--space-3);
+}
+
+.simulados-page .skeleton-linha.curta { width: 40%; }
+.simulados-page .skeleton-linha.longa { width: 80%; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .simulados-page {
+    padding: var(--space-6) var(--space-3);
+  }
+
+  .simulados-page .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .simulados-page .page-header h2 {
+    font-size: var(--text-xl);
+  }
+
+  .simulados-page .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .simulados-page .filtros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .simulado-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .simulado-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .simulado-stats {
+    gap: var(--space-3);
+  }
+
+  .simulados-page .modal-content {
+    padding: var(--space-4);
+    margin: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .simulados-page {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .simulados-page .modal-botoes {
+    flex-direction: column-reverse;
+  }
+
+  .simulados-page .modal-botoes button {
+    width: 100%;
+  }
+
+  .simulado-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .simulado-actions .btn-primario,
+  .simulado-actions .btn-secundario {
+    width: 100%;
+  }
+}

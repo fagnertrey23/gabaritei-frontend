@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import { API_URL } from '../config/api';
+import './CadernoErrosPage.css';
 
 function CadernoErrosPage() {
   const { token } = useContext(AuthContext);
@@ -74,11 +75,15 @@ function CadernoErrosPage() {
   };
 
   if (carregando && questoes.length === 0) {
-    return <div className="skeleton-card"><div className="skeleton-linha longa"></div></div>;
+    return (
+      <div className="caderno-erros-page">
+        <div className="skeleton-card"><div className="skeleton-linha longa"></div></div>
+      </div>
+    );
   }
 
   return (
-    <div className="caderno-questoes-page">
+    <div className="caderno-erros-page">
       <div className="page-header">
         <Link to="/cadernos" className="btn-voltar">← Voltar</Link>
         <h2>🔴 Meus Erros</h2>

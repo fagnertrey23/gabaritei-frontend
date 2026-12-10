@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import { API_URL } from '../config/api';
+import './CadernosPage.css';
 
 // SVG Icons
 const BookIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v2H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 1 4 14.5Z"/></svg>;
@@ -90,7 +91,7 @@ function CadernosPage() {
   };
 
   return (
-    <div className="page-container">
+    <div className="page-container cadernos-page">
       <div className="page-header">
         <h2><BookIcon /> Meus Cadernos</h2>
         <button className="btn-primario" style={{flex: '0 1 auto'}} onClick={() => setMostrarModal(true)}>+ Novo Caderno</button>

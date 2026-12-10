@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import {
   ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
 } from 'recharts';
+import './EstatisticasPage.css';
 
 // Cores para os gráficos
 const COLORS = ['#4CAF50', '#F44336', '#FFC107', '#2196F3'];
@@ -71,16 +72,15 @@ const EstatisticasPage = () => {
   }
 
   return (
-    <div className="estatisticas-container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+    <div className="estatisticas-page">
+      <div className="page-header">
         <h1>Minhas Estatísticas 📊</h1>
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <label htmlFor="periodo-select" style={{ fontWeight: 500 }}>Filtro:</label>
+        <div className="periodo-select-wrapper">
+          <label htmlFor="periodo-select">Filtro:</label>
           <select
             id="periodo-select"
             value={periodo}
             onChange={(e) => setPeriodo(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--input)', background: 'var(--background)', color: 'var(--foreground)' }}
           >
             <option value="total">Desde o início</option>
             <option value="semana">Esta semana</option>
@@ -89,7 +89,7 @@ const EstatisticasPage = () => {
         </div>
       </div>
 
-      <div className="grid-estatisticas" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+      <div className="grid-estatisticas">
          <div className="card-stat">
             <h3>Aproveitamento Geral</h3>
             <ResponsiveContainer width="100%" height={150}>
@@ -100,13 +100,15 @@ const EstatisticasPage = () => {
                 <Tooltip />
                 </PieChart>
             </ResponsiveContainer>
-            <p style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '1.2rem' }}>{stats.aproveitamento.toFixed(2)}%</p>
+            <div className="valor-central">
+              <p>{stats.aproveitamento.toFixed(2)}%</p>
+            </div>
          </div>
 
         <div className="card-stat">
           <h3>Média Global do Site</h3>
-          <div style={{ textAlign: 'center', padding: '1rem 0' }}>
-            <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--primary)', margin: 0 }}>{stats.mediaGlobal.toFixed(1)}%</p>
+          <div className="media-global">
+            <p>{stats.mediaGlobal.toFixed(1)}%</p>
             <small>Compare seu desempenho com outros usuários.</small>
           </div>
         </div>
@@ -126,7 +128,7 @@ const EstatisticasPage = () => {
         </div>
       </div>
 
-      <h2>Desempenho por Disciplina</h2>
+      <h2 className="secao-titulo">Desempenho por Disciplina</h2>
       <div className="desempenho-disciplina">
         {Object.keys(stats.acertosPorDisciplina).length > 0 ? (
           <div className="disciplinas-grid">
@@ -163,7 +165,6 @@ const EstatisticasPage = () => {
           <div className="feedback">Nenhuma questão resolvida para o período selecionado.</div>
         )}
       </div>
-       {/* Botões de gerenciamento mantidos no final */}
     </div>
   )
 };
