@@ -113,6 +113,8 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
+  justify-content: flex-end;
+  width: 100%;
 }
 
 .btn-limpar-filtros {
