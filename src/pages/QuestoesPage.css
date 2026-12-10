@@ -58,12 +58,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: flex-end;
+  align-items: start;
 }
 
 .filtro-grupo {
-  flex: 1;
-  min-width: 180px;
+  flex: 1 1 200px;
+  min-width: 160px;
+  max-width: 260px;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -87,6 +88,8 @@
   font-size: var(--text-sm);
   transition: all var(--transition-fast);
   min-height: 42px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .filtro-grupo select:focus,
@@ -123,6 +126,70 @@
   color: var(--text-primary);
   border-color: var(--border-hover);
 }
+
+/* Status filters - status chips */
+.filtro-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.filtro-status-chip input {
+  accent-color: var(--primary);
+}
+
+.filtro-status-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filtro-status-active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Filtro info badge */
+.filtro-info-badge {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  margin-top: var(--space-1);
+}
+
+/* Status fieldset */
+.filtro-status-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: auto;
+}
+
+.filtro-status-fieldset legend {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: var(--space-2);
+  padding: 0;
+}
+
+/* Espaçamento entre filtros e botoes */
+.filtros-wrapper > .filtro-botoes {
+  margin-top: var(--space-2);
+}
+
+/* Resposta card */
 
 /* Main content area */
 .questoes-main {

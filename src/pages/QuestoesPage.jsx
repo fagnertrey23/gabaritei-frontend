@@ -527,7 +527,7 @@ function QuestoesPage() {
                   })}
                 </select>
                 {filtroAssuntoPai && (
-                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 'var(--text-xs)' }}>
+                  <span className="filtro-info-badge">
                     📌 Filtrando por assunto pai: <strong>{filtroAssuntoPai}</strong>
                   </span>
                 )}
@@ -549,7 +549,7 @@ function QuestoesPage() {
                   })()}
                 </select>
                 {filtroSubAssunto && (
-                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 'var(--text-xs)' }}>
+                  <span className="filtro-info-badge">
                     📌 Sub-assunto: <strong>{filtroSubAssunto}</strong>
                   </span>
                 )}
@@ -575,22 +575,22 @@ function QuestoesPage() {
             </div>
 
             <div className="filtro-botoes">
-              <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', alignItems: 'center' }}>
-                <legend style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: 'var(--space-2)' }}>Status</legend>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                  <input type="checkbox" name="respondidas" checked={statusFilters.respondidas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+              <fieldset className="filtro-status-fieldset">
+                <legend className="filtro-status-label">Status</legend>
+                <label className="filtro-status-chip">
+                  <input type="checkbox" name="respondidas" checked={statusFilters.respondidas} onChange={handleStatusFilterChange} />
                   Respondidas
                 </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                  <input type="checkbox" name="nao_respondidas" checked={statusFilters.nao_respondidas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                <label className="filtro-status-chip">
+                  <input type="checkbox" name="nao_respondidas" checked={statusFilters.nao_respondidas} onChange={handleStatusFilterChange} />
                   Não Respondidas
                 </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                  <input type="checkbox" name="corretas" checked={statusFilters.corretas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                <label className="filtro-status-chip">
+                  <input type="checkbox" name="corretas" checked={statusFilters.corretas} onChange={handleStatusFilterChange} />
                   Corretas
                 </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', cursor: 'pointer', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                  <input type="checkbox" name="incorretas" checked={statusFilters.incorretas} onChange={handleStatusFilterChange} style={{ accentColor: 'var(--primary)' }} />
+                <label className="filtro-status-chip">
+                  <input type="checkbox" name="incorretas" checked={statusFilters.incorretas} onChange={handleStatusFilterChange} />
                   Incorretas
                 </label>
               </fieldset>
