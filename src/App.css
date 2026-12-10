@@ -3,6 +3,8 @@
    Sistema de design unificado (shadcn/ui inspired)
    ========================================= */
 
+@import './components/StreakBar.css';
+
 /* =========================================
    1. WRAPPER & LAYOUT BASE
 ========================================= */

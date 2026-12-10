@@ -488,11 +488,6 @@ function QuestoesPage() {
         <div className="questoes-header-content">
           <div className="questoes-header-top">
             <h1>Questões</h1>
-            {token && (
-              <button className="btn-primario btn-novo-caderno" onClick={handleSalvarCadernoClick}>
-                + Salvar Filtros como Caderno
-              </button>
-            )}
           </div>
 
           <div className="filtros-wrapper">
