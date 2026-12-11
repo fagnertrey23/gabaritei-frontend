@@ -589,10 +589,12 @@ function QuestoesPage() {
                   Incorretas
                 </label>
               </fieldset>
-              {token && (
-                <button type="button" onClick={handleSalvarCadernoClick} className="btn-primario">Salvar como Caderno</button>
-              )}
-              <button type="button" onClick={limparFiltros} className="btn-limpar-filtros">Limpar Filtros</button>
+              <div className="filtro-botoes-acoes">
+                {token && (
+                  <button type="button" onClick={handleSalvarCadernoClick} className="btn-primario">Salvar como Caderno</button>
+                )}
+                <button type="button" onClick={limparFiltros} className="btn-limpar-filtros">Limpar Filtros</button>
+              </div>
             </div>
           </div>
         </div>

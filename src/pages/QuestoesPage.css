@@ -113,8 +113,14 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
-  justify-content: flex-end;
-  width: 100%;
+}
+
+.filtro-botoes-acoes {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .btn-limpar-filtros {
